@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Digital desde Cero — Nicolás Jurado Triana</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B3D6B;
+    --navy-dark: #072B4D;
+    --teal: #1AAFB4;
+    --teal-light: #E6F8F8;
+    --red: #A32D2D;
+    --gray-dark: #444441;
+    --gray-light: #F1EFE8;
+    --white: #FFFFFF;
+    --gold: #E8B84B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--gray-dark); overflow-x: hidden; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(26,175,180,0.08);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(26,175,180,0.06);
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 1;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(26,175,180,0.15);
+    border: 1px solid rgba(26,175,180,0.4);
+    color: var(--teal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .hero-title span { color: var(--teal); }
+  .hero-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 460px;
+  }
+  .hero-features {
+    list-style: none;
+    margin-bottom: 44px;
+  }
+  .hero-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .hero-features li::before {
+    content: '';
+    display: block;
+    width: 18px; height: 18px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 11px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  .cta-block { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #159ba0; transform: translateY(-2px); }
+  .price-tag {
+    display: flex; flex-direction: column;
+  }
+  .price-old { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: line-through; }
+  .price-new { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--gold); }
+  .price-currency { font-size: 14px; font-weight: 400; }
+
+  /* BOOK MOCKUP */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px 60px 40px;
+    position: relative; z-index: 1;
+  }
+  .book-wrapper {
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .book {
+    width: 260px;
+    background: linear-gradient(145deg, var(--navy-dark) 0%, #0e4a82 100%);
+    border-radius: 4px 12px 12px 4px;
+    padding: 36px 28px;
+    box-shadow: -8px 8px 0 #072040, 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(26,175,180,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .book::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 8px;
+    background: var(--teal);
+  }
+  .book-tag {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .book-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .book-title span { color: var(--teal); }
+  .book-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .book-divider { height: 1px; background: rgba(26,175,180,0.3); margin-bottom: 16px; }
+  .book-author { font-size: 12px; color: var(--gold); font-weight: 500; }
+  .book-role { font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .book-pages {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    font-size: 10px; color: rgba(255,255,255,0.3);
+  }
+  .glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(26,175,180,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* SECTION */
+  section { padding: 90px 80px; max-width: 1100px; margin: 0 auto; }
+
+  /* QUE APRENDERAS */
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: #666;
+    line-height: 1.75;
+    max-width: 600px;
+    margin-bottom: 52px;
+  }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .chapter-card {
+    border: 1px solid #e8e6df;
+    border-radius: 10px;
+    padding: 24px;
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .chapter-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(26,175,180,0.1);
+  }
+  .chapter-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .chapter-points { list-style: none; }
+  .chapter-points li {
+    font-size: 13px;
+    color: #777;
+    padding: 4px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .chapter-points li::before {
+    content: '·';
+    position: absolute; left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* PARA QUIEN */
+  .para-quien { background: var(--gray-light); padding: 90px 0; }
+  .para-quien-inner { max-width: 1100px; margin: 0 auto; padding: 0 80px; }
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 44px;
+  }
+  .audience-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid #e8e6df;
+  }
+  .audience-icon {
+    width: 48px; height: 48px;
+    background: var(--teal-light);
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .audience-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .audience-card p { font-size: 12px; color: #888; line-height: 1.5; }
+
+  /* AUTOR */
+  .autor-section {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 52px;
+    align-items: center;
+    padding: 90px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .autor-avatar {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--white);
+    box-shadow: 0 0 0 6px var(--teal-light);
+  }
+  .autor-tag {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal); font-weight: 500; margin-bottom: 10px;
+  }
+  .autor-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px; font-weight: 800;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .autor-role {
+    font-size: 14px; color: #888; margin-bottom: 20px;
+  }
+  .autor-bio {
+    font-size: 16px; font-weight: 300; color: #555; line-height: 1.75;
+  }
+  .autor-stats {
+    display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px; font-weight: 800; color: var(--navy);
+  }
+  .stat-lbl { font-size: 12px; color: #999; }
+
+  /* CTA FINAL */
+  .cta-section {
+    background: var(--navy);
+    padding: 90px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(26,175,180,0.06);
+  }
+  .cta-section .section-title { color: var(--white); }
+  .cta-section .section-body { color: rgba(255,255,255,0.6); margin: 0 auto 44px; }
+  .cta-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(26,175,180,0.3);
+    border-radius: 16px;
+    padding: 40px 60px;
+    gap: 20px;
+  }
+  .cta-price-old { font-size: 16px; color: rgba(255,255,255,0.35); text-decoration: line-through; }
+  .cta-price { font-family: 'Syne', sans-serif; font-size: 56px; font-weight: 800; color: var(--gold); line-height: 1; }
+  .cta-price span { font-size: 22px; vertical-align: super; }
+  .cta-note { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .btn-cta {
+    background: var(--teal);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    padding: 18px 52px;
+    border-radius: 8px;
+    border: none; cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-cta:hover { background: #159ba0; transform: translateY(-2px); }
+  .guarantee {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    margin-top: 8px;
+  }
+  .guarantee::before { content: '🔒'; font-size: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-dark);
+    padding: 32px 80px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 28px; }
+    section { padding: 60px 28px; }
+    .para-quien-inner { padding: 0 28px; }
+    .autor-section { grid-template-columns: 1fr; padding: 60px 28px; text-align: center; }
+    .autor-stats { justify-content: center; }
+    .cta-section { padding: 60px 28px; }
+    .cta-box { padding: 32px 24px; }
+    footer { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="badge">eBook · Guía Práctica 2025</div>
+    <h1 class="hero-title">Marketing Digital<br><span>desde Cero</span></h1>
+    <p class="hero-subtitle">La guía definitiva para emprendedores y freelancers colombianos que quieren atraer clientes, vender más y construir su marca en internet.</p>
+    <ul class="hero-features">
+      <li>7 capítulos con estrategias aplicables desde hoy</li>
+      <li>Redes sociales, SEO, email marketing y pauta pagada</li>
+      <li>Herramientas gratuitas para el mercado colombiano</li>
+      <li>Plan de acción en 30 días paso a paso</li>
+    </ul>
+    <div class="cta-block">
+      <a href="#comprar" class="btn-primary">Quiero este eBook →</a>
+      <div class="price-tag">
+        <span class="price-old">USD $29</span>
+        <span class="price-new"><span class="price-currency">USD </span>$17</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="glow"></div>
+    <div class="book-wrapper">
+      <div class="book">
+        <div class="book-tag">eBook 2025</div>
+        <div class="book-title">Marketing Digital<br><span>desde Cero</span></div>
+        <div class="book-desc">Guía completa para emprendedores y freelancers colombianos</div>
+        <div class="book-divider"></div>
+        <div class="book-author">Nicolás Jurado Triana</div>
+        <div class="book-role">Estratega Comercial & CEO de Contenido Digital</div>
+        <div class="book-pages">7 capítulos · PDF</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUE APRENDERAS -->
+<section>
+  <div class="section-label">Contenido del eBook</div>
+  <h2 class="section-title">Todo lo que aprenderás</h2>
+  <p class="section-body">Sin teoría innecesaria. Solo estrategias probadas, adaptadas a la realidad del emprendedor colombiano con presupuesto real.</p>
+  <div class="chapters-grid">
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 1</div>
+      <div class="chapter-name">Fundamentos del Marketing Digital</div>
+      <ul class="chapter-points">
+        <li>Qué es y qué NO es</li>
+        <li>El embudo de ventas digital</li>
+        <li>Tu cliente ideal (Buyer Persona)</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 2</div>
+      <div class="chapter-name">Redes Sociales que Venden</div>
+      <ul class="chapter-points">
+        <li>Instagram, TikTok y Facebook</li>
+        <li>LinkedIn para freelancers</li>
+        <li>Estrategia de contenido 80/20</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 3</div>
+      <div class="chapter-name">Google y SEO Básico</div>
+      <ul class="chapter-points">
+        <li>Palabras clave para tu negocio</li>
+        <li>Google My Business gratis</li>
+        <li>SEO on-page en 10 pasos</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 4</div>
+      <div class="chapter-name">Email Marketing que Convierte</div>
+      <ul class="chapter-points">
+        <li>Construye tu lista desde cero</li>
+        <li>Secuencias automáticas</li>
+        <li>Herramientas gratuitas</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 5</div>
+      <div class="chapter-name">Publicidad Pagada con Poco Presupuesto</div>
+      <ul class="chapter-points">
+        <li>Meta Ads desde $5 USD/día</li>
+        <li>Google Ads para principiantes</li>
+        <li>Cómo medir si funciona</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 6</div>
+      <div class="chapter-name">Herramientas Esenciales Gratuitas</div>
+      <ul class="chapter-points">
+        <li>Canva, Google Analytics, Make</li>
+        <li>IA para tu contenido</li>
+        <li>Meta Business Suite</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">Capítulo 7</div>
+      <div class="chapter-name">Tu Plan de Acción en 30 Días</div>
+      <ul class="chapter-points">
+        <li>Semana a semana qué hacer</li>
+        <li>Métricas que importan</li>
+        <li>Errores más comunes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIEN -->
+<div class="para-quien">
+  <div class="para-quien-inner">
+    <div class="section-label">¿Es para ti?</div>
+    <h2 class="section-title">Hecho para quienes<br>quieren resultados reales</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">🧑‍💻</div>
+        <h4>Freelancers</h4>
+        <p>Diseñadores, redactores, programadores que quieren más clientes sin depender de referidos.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🛍️</div>
+        <h4>Tiendas Online</h4>
+        <p>Emprendedores con productos físicos o digitales que quieren vender por internet.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🏢</div>
+        <h4>Pequeñas Empresas</h4>
+        <p>Dueños de negocio que quieren dejar de depender del voz a voz y crecer digitalmente.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🎯</div>
+        <h4>Consultores</h4>
+        <p>Profesionales independientes que quieren posicionarse como referentes en su área.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTOR -->
+<div class="autor-section">
+  <div class="autor-avatar">NJ</div>
+  <div>
+    <div class="autor-tag">El Autor</div>
+    <h2 class="autor-name">Nicolás Jurado Triana</h2>
+    <p class="autor-role">Estratega Comercial & CEO de Contenido Digital · Bogotá, Colombia</p>
+    <p class="autor-bio">Con más de una década de experiencia en entornos comerciales de alto rendimiento, he liderado equipos de más de 10 personas en sectores como telecomunicaciones, educación internacional y consultoría. Logré un incremento del 20% en ventas mediante estrategias de análisis de mercado y datos en Emtelco S.A.S. Egresado de Derecho y tecnólogo en Análisis y Desarrollo de Software, combino visión estratégica con ejecución táctica para ayudar a emprendedores a crecer digitalmente con herramientas reales y presupuestos reales.</p>
+    <div class="autor-stats">
+      <div class="stat"><span class="stat-val">+10</span><span class="stat-lbl">años de experiencia</span></div>
+      <div class="stat"><span class="stat-val">+10</span><span class="stat-lbl">personas lideradas</span></div>
+      <div class="stat"><span class="stat-val">20%</span><span class="stat-lbl">incremento en ventas logrado</span></div>
+      <div class="stat"><span class="stat-val">3</span><span class="stat-lbl">sectores de experiencia</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section" id="comprar">
+  <h2 class="section-title">Empieza hoy por solo</h2>
+  <p class="section-body">Acceso inmediato al PDF completo. Sin suscripciones, sin letra pequeña.</p>
+  <div class="cta-box">
+    <div class="cta-price-old">Precio regular: USD $29</div>
+    <div class="cta-price"><span>USD </span>$17</div>
+    <a href="https://pay.hotmart.com/R105689083C" class="btn-cta" target="_blank">Comprar en Hotmart →</a>
+    <div class="cta-note">Pago seguro · Entrega inmediata · Acceso de por vida</div>
+    <div class="guarantee">Garantía de 7 días o te devolvemos el dinero</div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Nicolás Jurado Triana · Todos los derechos reservados · Distribución digital autorizada a través de Hotmart</p>
+</footer>
+
+</body>
+</html>
